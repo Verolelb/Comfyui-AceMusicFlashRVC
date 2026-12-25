@@ -1,5 +1,8 @@
 # ComfyUI AceMusicFlashRVC
 
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-PayPal-ffdd00?style=for-the-badge&logo=paypal&logoColor=003087)](https://paypal.me/NicolasDEROUSSEAUX)
+
+
 Voice post-production and RVC conversion nodes for songs made with **ACE Music V1 Flash + YuE2**
 in ComfyUI. Separate the vocals, convert them with your own RVC voice model, polish the voice
 and remix it with the instrumental. The pack also trains your RVC voice model locally.
@@ -97,8 +100,38 @@ The ACE Music Flash and YuE2 nodes come from their own ComfyUI node packs.
 
 Training uses the GPU. Do not run another generation at the same time.
 
-## Credits and licenses
+## License
 
-- RVC nodes: Aero-Ex/ComfyUI-RVC, MIT license (`NOTICE_rvc.txt`).
-- Training code: Applio, MIT license (`NOTICE_training.txt`), vendored in `training/backend`.
-- Vocal separation model: HyperACE v2 BS-Roformer, see `NOTICE_hyperace_roformer.txt`.
+The code of this pack is released under the **MIT License** (see `LICENSE`).
+It can be used, modified and shared freely, including in commercial projects, with attribution.
+
+### Third-party components
+
+This pack vendors code from projects with compatible licenses:
+
+| Part | Origin | License |
+| --- | --- | --- |
+| `rvc_nodes.py`, `rvc/` | Aero-Ex/ComfyUI-RVC | MIT (`NOTICE_rvc.txt`) |
+| `training/backend/` | Applio (IAHispano/Applio) | MIT (`NOTICE_training.txt`) |
+| `training/backend/train/anyprecision_optimizer.py` | Meta Platforms | BSD-style |
+| `hyperace_sep/third_party/bs_roformer/` | bs_roformer (ZFTurbo), adapted from BS-Roformer-HyperACE | MIT (`hyperace_sep/third_party/bs_roformer/LICENSE`) |
+
+### Model weights
+
+The model files are **not** in this repository. They are downloaded or copied separately, and
+each one keeps its own license:
+
+- **RVC inference models** (`hubert_base.safetensors`, `rmvpe.safetensors`, `fcpe.safetensors`):
+  MIT (RVC / VoiceConversionWebUI).
+- **HyperACE v2 BS-Roformer weights** (`bs_roformer_voc_hyperacev2.ckpt`): the model card does
+  not state a license. Check the Hugging Face page before any commercial use or redistribution
+  (see `NOTICE_hyperace_roformer.txt`).
+- **Training base models** (`embedders/contentvec`, `predictors/rmvpe.pt` and `fcpe.pt`,
+  `pretraineds/rvc/hifi-gan`): ContentVec, RMVPE, FCPE and HiFi-GAN (MIT in their original
+  projects; check their project pages for details).
+- **ACE Music V1 Flash and YuE2** models and their nodes come from other projects: they are not
+  part of this repository and follow their own licenses (see Comfy-Org/ACE-Music-V1-Flash and
+  Comfy-Org/YuE2 on Hugging Face).
+
+If you plan a commercial use, read the model licenses above first. The MIT license of this
+pack covers only its own code.
