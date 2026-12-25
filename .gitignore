@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.cloud-attachments/
+training/logs/
+training/job.json
+training/root/models/*
+!training/root/models/README.md

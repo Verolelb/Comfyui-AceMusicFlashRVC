@@ -1,0 +1,25 @@
+BS-Roformer HyperACE v2 (vocals) - notice
+
+Model: pcunwa/BS-Roformer-HyperACE, folder v2_voc
+  https://huggingface.co/pcunwa/BS-Roformer-HyperACE
+  commit 76d35e479166ceb7dc07a457a37760de4f7091c1
+  Checkpoint: v2_voc/bs_roformer_voc_hyperacev2.ckpt (288,724,430 bytes)
+  SHA256: 54cf516f621f2f460bf660ed137e244b8931bf7a2ce85ddceecff816dbc4d668
+
+The model card says the weights are based on anvuew/BS-RoFormer. Some components
+of the segmentation head follow https://arxiv.org/abs/2506.17733.
+The model card does not state a licence for these weights. Check the Hugging Face
+page before any commercial use or redistribution. The file is not shipped with
+this pack: it is downloaded on first use into ComfyUI/models/seedvc/roformer/.
+
+Vendored code:
+  seedvc_swap/third_party/bs_roformer/hyperace_roformer.py
+    from v2_voc/bs_roformer.py of the same repository, modified for this pack:
+    relative Attend import, no beartype dependency (no-op decorator), optional
+    AttendSage import removed.
+  seedvc_swap/third_party/bs_roformer/hyperace_v2_voc_config.yaml
+    copy of v2_voc/config.yaml.
+  The attention layer (attend.py) comes from ZFTurbo/Music-Source-Separation-Training
+  (MIT), already vendored in this pack.
+
+Reference score (MVSep Multisong, vocals SDR): 11.3957.

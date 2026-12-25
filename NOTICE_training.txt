@@ -1,0 +1,4 @@
+Training code in training/backend and base models in training/root/models come from Applio
+(https://github.com/IAHispano/Applio), MIT License, Copyright (c) 2026 AI Hispano.
+Copied into this pack so that RVC training runs inside the pack folder without Applio.
+Changes: path lines added at the top of the scripts, optional tensorboard import.

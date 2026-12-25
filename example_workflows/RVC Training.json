@@ -1,0 +1,306 @@
+{
+  "id": "b4a1c0de-0000-4000-8000-000000000002",
+  "revision": 0,
+  "last_node_id": 4,
+  "last_link_id": 0,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [
+        -450,
+        40
+      ],
+      "size": [
+        520,
+        700
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "title": "How to use",
+      "widgets_values": [
+        "# RVC Training (100% inside the pack)\n\nEverything runs inside the pack folder: training code in `training/backend`, base\nmodels in `training/root/models`, results in `training/logs`. No need for Applio.\n\n1. Put your voice recordings in a folder (wav, flac, mp3...). Read the\n   \"Recording tips\" note in this workflow.\n2. In **RVC Train (local)**, set `dataset_dir` (your folder) and `model_name`.\n3. Set `total_epoch` (200-300 for about 10 min of voice), `batch_size` (8) and\n   `save_every_epoch` (20). Keep `sample_rate` at 48000 and `f0_method` at rmvpe.\n4. The **RVC Training Panel** node (in this workflow) shows the live log in a\n   terminal and has 3 buttons: **New training** (starts from scratch with the RVC\n   Train settings; the old folder is saved as a backup), **Resume** (continues from\n   the last saved checkpoint up to total_epoch, which must be higher) and **Stop**\n   (kills the process). To start: click New training in the panel, or run the\n   workflow (ComfyUI Run button). The log is also written to\n   `training/logs/<model_name>/comfy_train.log` and the state to `progress.json`.\n5. At the end, checkpoints are copied to `ComfyUI/models/rvc/` as\n   `<model_name>_<epoch>e.pth`. Load them with **Load RVC Voice**.\n\nTo read the state later: **RVC Train Status** node (model_name + log_lines).\nThe GPU is busy during training: do not run another generation at the same time."
+      ],
+      "widgets_values_named": {
+        "text": "# RVC Training (100% inside the pack)\n\nEverything runs inside the pack folder: training code in `training/backend`, base\nmodels in `training/root/models`, results in `training/logs`. No need for Applio.\n\n1. Put your voice recordings in a folder (wav, flac, mp3...). Read the\n   \"Recording tips\" note in this workflow.\n2. In **RVC Train (local)**, set `dataset_dir` (your folder) and `model_name`.\n3. Set `total_epoch` (200-300 for about 10 min of voice), `batch_size` (8) and\n   `save_every_epoch` (20). Keep `sample_rate` at 48000 and `f0_method` at rmvpe.\n4. The **RVC Training Panel** node (in this workflow) shows the live log in a\n   terminal and has 3 buttons: **New training** (starts from scratch with the RVC\n   Train settings; the old folder is saved as a backup), **Resume** (continues from\n   the last saved checkpoint up to total_epoch, which must be higher) and **Stop**\n   (kills the process). To start: click New training in the panel, or run the\n   workflow (ComfyUI Run button). The log is also written to\n   `training/logs/<model_name>/comfy_train.log` and the state to `progress.json`.\n5. At the end, checkpoints are copied to `ComfyUI/models/rvc/` as\n   `<model_name>_<epoch>e.pth`. Load them with **Load RVC Voice**.\n\nTo read the state later: **RVC Train Status** node (model_name + log_lines).\nThe GPU is busy during training: do not run another generation at the same time."
+      }
+    },
+    {
+      "id": 2,
+      "type": "RVCTrain",
+      "pos": [
+        140,
+        40
+      ],
+      "size": [
+        440,
+        700
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "RVCTrain",
+        "cnr_id": "Comfyui-AceMusicFlashRVC"
+      },
+      "inputs": [
+        {
+          "localized_name": "dataset_dir",
+          "name": "dataset_dir",
+          "type": "STRING",
+          "widget": {
+            "name": "dataset_dir"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "model_name",
+          "name": "model_name",
+          "type": "STRING",
+          "widget": {
+            "name": "model_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "total_epoch",
+          "name": "total_epoch",
+          "type": "INT",
+          "widget": {
+            "name": "total_epoch"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "batch_size",
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "save_every_epoch",
+          "name": "save_every_epoch",
+          "type": "INT",
+          "widget": {
+            "name": "save_every_epoch"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "sample_rate",
+          "name": "sample_rate",
+          "type": "COMBO",
+          "widget": {
+            "name": "sample_rate"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "cut_preprocess",
+          "name": "cut_preprocess",
+          "type": "COMBO",
+          "widget": {
+            "name": "cut_preprocess"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "chunk_len",
+          "name": "chunk_len",
+          "type": "COMBO",
+          "widget": {
+            "name": "chunk_len"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "overlap_len",
+          "name": "overlap_len",
+          "type": "COMBO",
+          "widget": {
+            "name": "overlap_len"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "f0_method",
+          "name": "f0_method",
+          "type": "COMBO",
+          "widget": {
+            "name": "f0_method"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "embedder_model",
+          "name": "embedder_model",
+          "type": "COMBO",
+          "widget": {
+            "name": "embedder_model"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "vocoder",
+          "name": "vocoder",
+          "type": "COMBO",
+          "widget": {
+            "name": "vocoder"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "gpu",
+          "name": "gpu",
+          "type": "STRING",
+          "widget": {
+            "name": "gpu"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "cpu_cores",
+          "name": "cpu_cores",
+          "type": "INT",
+          "widget": {
+            "name": "cpu_cores"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "pretrained",
+          "name": "pretrained",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "pretrained"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "clean_previous",
+          "name": "clean_previous",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "clean_previous"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "copy_to_models",
+          "name": "copy_to_models",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "copy_to_models"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "status",
+          "name": "status",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "localized_name": "models",
+          "name": "models",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "RVC Train (local)",
+      "widgets_values": [
+        "D:/ComfyUI_windows_portable/ComfyUI/input/voice_dataset",
+        "my_model",
+        200,
+        8,
+        20,
+        "48000",
+        "Automatic",
+        "3.0",
+        "0.3",
+        "rmvpe",
+        "contentvec",
+        "HiFi-GAN",
+        "0",
+        4,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "id": 3,
+      "type": "RVCTrainMonitor",
+      "pos": [
+        610,
+        40
+      ],
+      "size": [
+        660,
+        540
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "RVCTrainMonitor",
+        "cnr_id": "Comfyui-AceMusicFlashRVC"
+      },
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [],
+      "title": "RVC Training Panel - live log"
+    },
+    {
+      "id": 4,
+      "type": "MarkdownNote",
+      "pos": [
+        -450,
+        780
+      ],
+      "size": [
+        520,
+        560
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "inputs": [],
+      "outputs": [],
+      "title": "Recording tips: your voice dataset",
+      "widgets_values": [
+        "# Recording tips for your voice dataset\n\n**Duration**\n- 10 to 20 minutes of voice is good (5 minutes minimum; more than 30 minutes rarely helps).\n- With about 10 minutes of voice, train for 200-300 epochs.\n- Record several takes. Cut the silent parts and keep natural phrasing.\n\n**Conditions**\n- Quiet room, no echo or reverb, no background noise or music.\n- Microphone 10-20 cm from the mouth, same distance for every take. Use a pop filter if you can.\n- No clipping: keep peaks around -6 dBFS. Check the levels before recording.\n- Same tone and energy as the voice you want for the song. Sing or speak clearly, not too softly.\n- No effects in the recordings: no reverb, no compression, no autotune.\n- Prefer WAV or FLAC, mono or stereo, 44.1 kHz or 48 kHz. Avoid low-bitrate MP3.\n- Avoid coughs, mouth clicks and long silences. Redo a take if it is noisy.\n- Vary phrases and notes (held notes, consonants) so the model learns your full voice."
+      ],
+      "widgets_values_named": {
+        "text": "# Recording tips for your voice dataset\n\n**Duration**\n- 10 to 20 minutes of voice is good (5 minutes minimum; more than 30 minutes rarely helps).\n- With about 10 minutes of voice, train for 200-300 epochs.\n- Record several takes. Cut the silent parts and keep natural phrasing.\n\n**Conditions**\n- Quiet room, no echo or reverb, no background noise or music.\n- Microphone 10-20 cm from the mouth, same distance for every take. Use a pop filter if you can.\n- No clipping: keep peaks around -6 dBFS. Check the levels before recording.\n- Same tone and energy as the voice you want for the song. Sing or speak clearly, not too softly.\n- No effects in the recordings: no reverb, no compression, no autotune.\n- Prefer WAV or FLAC, mono or stereo, 44.1 kHz or 48 kHz. Avoid low-bitrate MP3.\n- Avoid coughs, mouth clicks and long silences. Redo a take if it is noisy.\n- Vary phrases and notes (held notes, consonants) so the model learns your full voice."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.9,
+      "offset": [
+        500,
+        120
+      ]
+    }
+  },
+  "version": 0.4
+}

@@ -1,0 +1,4 @@
+RVC nodes (rvc_nodes.py and rvc/) come from Aero-Ex/ComfyUI-RVC
+https://github.com/Aero-Ex/ComfyUI-RVC
+License: MIT (see pyproject.toml of the original project).
+Copied into this pack so that RVC and the post-prod nodes live in one folder.
