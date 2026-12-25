@@ -112,7 +112,8 @@ class TrainService:
         self._log = deque(maxlen=800)
         self._state = {"status": "idle", "phase": "-", "model": "", "epoch": 0,
                        "total_epoch": 0, "message": "No training started yet",
-                       "updated": "", "models": [], "mode": ""}
+                       "updated": "", "models": [], "mode": "", "history": [],
+                       "epoch_batch": 0, "epoch_batches": 0, "rate": ""}
         self._params = self._load_job()
 
     @staticmethod
@@ -193,10 +194,18 @@ class TrainService:
             self._save_job(params)
             self._stop_event.clear()
             self._log.clear()
+            old_history = []
+            if mode == "resume":
+                try:
+                    old = json.loads((model_logs / "progress.json").read_text(encoding="utf-8"))
+                    old_history = list(old.get("history", []))
+                except Exception:
+                    old_history = []
             self._state = {"status": "running", "phase": "preparation", "model": params["model_name"],
                            "epoch": 0, "total_epoch": params["total_epoch"], "mode": mode,
                            "message": "Starting...", "updated": time.strftime("%Y-%m-%d %H:%M:%S"),
-                           "models": []}
+                           "models": [], "history": old_history, "epoch_batch": 0,
+                           "epoch_batches": 0, "rate": ""}
             self._thread = threading.Thread(target=self._worker, args=(params, mode),
                                             daemon=True, name="RVCTrain")
             self._thread.start()
@@ -258,11 +267,42 @@ class TrainService:
                     m = _EPOCH_RE.search(line)
                     if m and percent_of:
                         ep = int(m.group(1))
+                        upd = {}
+                        changed = False
                         if ep > last_epoch:
                             last_epoch = ep
+                            upd["epoch"] = ep
+                            upd["message"] = "Training epoch %d/%d" % (ep, self._state["total_epoch"])
+                            changed = True
+                        tm = re.search(r"batch=(\d+)/(\d+)", line)
+                        if tm:
+                            b, n = int(tm.group(1)), int(tm.group(2))
+                            if n and (b != self._state.get("epoch_batch") or n != self._state.get("epoch_batches")):
+                                upd["epoch_batch"] = b
+                                upd["epoch_batches"] = n
+                                upd["epoch_progress"] = round(b / n, 4)
+                                changed = True
+                        rm = re.search(r"([0-9.]+)\s*(it/s|s/it)", line)
+                        if rm and not changed:
+                            rate = "%s %s" % (rm.group(1), rm.group(2))
+                            if rate != self._state.get("rate"):
+                                upd["rate"] = rate
+                                changed = True
+                        sm = re.search(r"epoch=(\d+) \| step=(\d+) \|.*lowest_value=([0-9.]+)", line)
+                        if sm:
+                            se, ss, sv = int(sm.group(1)), int(sm.group(2)), float(sm.group(3))
+                            hist = list(self._state.get("history", []))
+                            hist = [h for h in hist if h.get("epoch") != se]
+                            hist.append({"epoch": se, "step": ss, "value": sv})
+                            hist.sort(key=lambda h: h["epoch"])
+                            upd["history"] = hist
+                            upd["epoch_progress"] = 1.0
+                            upd["rate"] = ""
+                            changed = True
+                        if changed:
+                            upd["updated"] = time.strftime("%Y-%m-%d %H:%M:%S")
                             with self._lock:
-                                self._state.update(epoch=ep, message="Training epoch %d/%d" % (ep, self._state["total_epoch"]),
-                                                   updated=time.strftime("%Y-%m-%d %H:%M:%S"))
+                                self._state.update(upd)
                             self._write_state(model_logs)
                 if self._stop_event.is_set():
                     self._kill(proc)

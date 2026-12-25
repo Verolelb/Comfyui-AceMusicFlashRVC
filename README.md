@@ -19,7 +19,8 @@ and remix it with the instrumental. The pack also trains your RVC voice model lo
   mp3...), fully inside this pack: training code in `training/backend`, base models in
   `training/root/models`, results in `training/logs`. No need for Applio. The
   `RVC Training Panel - live log` node in the training workflow shows the live log in a
-  terminal and has three buttons: **New training**, **Resume** and **Stop**. At the end,
+  terminal, a live activity chart (epoch progress, batches, speed per second, lowest loss
+  curve per epoch) and three buttons: **New training**, **Resume** and **Stop**. At the end,
   checkpoints are copied to `ComfyUI/models/rvc/` as `<model_name>_<epoch>e.pth`.
 - `RVC Train Status` : read the training state (`progress.json`) and the end of the log.
 
