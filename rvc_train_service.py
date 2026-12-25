@@ -236,7 +236,7 @@ class TrainService:
             raise _Stopped()
         self.log_line("=== %s ===" % title)
         with self._lock:
-            self._state.update(phase=title, message=title + " en cours...",
+            self._state.update(phase=title, message=title + " in progress...",
                                updated=time.strftime("%Y-%m-%d %H:%M:%S"))
         self._write_state(model_logs)
         cmd = [sys.executable, "-u", *args]
